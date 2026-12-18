@@ -16,7 +16,7 @@ services:
 
   forgejo:
     profiles: [forgejo, woodpecker]
-    image: data.forgejo.org/forgejo/forgejo:17.0.1
+    image: data.forgejo.org/forgejo/forgejo:17.0.1@sha256:fcd19ff4ebc85fb098a67e8e1d0d5a84d07dd6e8a23edcfdfd5b71a6178953be
     environment:
       FORGEJO__database__DB_TYPE: sqlite3
       FORGEJO__security__INSTALL_LOCK: "true"
@@ -28,7 +28,7 @@ services:
 
   forgejo-runner:
     profiles: [forgejo]
-    image: data.forgejo.org/forgejo/runner:13.2.1
+    image: data.forgejo.org/forgejo/runner:13.2.1@sha256:568cea8c15ddc01fc8f330124892f572af7db37fa28344a2c1914405793bf61d
     user: "0:0"
     working_dir: /tmp
     environment:
@@ -58,7 +58,7 @@ services:
 
   gitea-runner:
     profiles: [gitea]
-    image: gitea/act_runner:0.6
+    image: gitea/act_runner:0.6@sha256:b5c35d6bdbb9bb25e531230bfc7cc663cb751406cbec90a2a891b85fea54de86
     environment:
       GITEA_INSTANCE_URL: http://gitea:3000
       GITEA_RUNNER_REGISTRATION_TOKEN: ${GITEA_RUNNER_TOKEN:-}
@@ -73,7 +73,7 @@ services:
   # Forgejo by default; run.mjs switches the woodpecker-gitlab platform to GitLab.
   woodpecker:
     profiles: [woodpecker, woodpecker-gitlab]
-    image: woodpeckerci/woodpecker-server:v3
+    image: woodpeckerci/woodpecker-server:v3@sha256:54000bd06b022dcac0b8fd987072c43766ed10b7643cf25ad9ff70af51196f08
     environment:
       WOODPECKER_HOST: http://woodpecker:8000
       WOODPECKER_OPEN: "true"
@@ -90,7 +90,7 @@ services:
 
   woodpecker-agent:
     profiles: [woodpecker, woodpecker-gitlab]
-    image: woodpeckerci/woodpecker-agent:v3
+    image: woodpeckerci/woodpecker-agent:v3@sha256:9cf65859a977c20b44f27d4a1d69a5d1fcb2dfae21d2f6a08711f2b3cfac4e72
     environment:
       WOODPECKER_SERVER: woodpecker:9000
       WOODPECKER_AGENT_SECRET: ${AGENT_SECRET:-}
@@ -99,7 +99,7 @@ services:
 
   gitlab:
     profiles: [gitlab, woodpecker-gitlab]
-    image: gitlab/gitlab-ce:19.4.5-ce.0
+    image: gitlab/gitlab-ce:19.4.5-ce.0@sha256:fba34b11069b23bd4a7e77093b6e4c3fb99c06c56bc6d758b1bd07aabd6f1b88
     hostname: gitlab
     shm_size: 256m
     environment:
@@ -122,7 +122,7 @@ services:
 
   gitlab-runner:
     profiles: [gitlab]
-    image: gitlab/gitlab-runner:alpine-v19.4.0
+    image: gitlab/gitlab-runner:alpine-v19.4.0@sha256:a4838319e55b510c05b36d701d06362b9197458558c7b0d3d63f2c7588c7cd2f
     environment:
       RUNNER_TOKEN: ${GITLAB_RUNNER_TOKEN:-}
     entrypoint:
