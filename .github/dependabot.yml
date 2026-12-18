@@ -46,3 +46,8 @@ updates:
       github-actions:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: daily
